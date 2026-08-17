@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="280" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a47a3"/>
+      <stop offset="100%" stop-color="#3b3c98"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="280" fill="url(#base)"/>
+  <g fill="none" fill-rule="evenodd" opacity="0.28">
+    <polygon fill="#fff" points="0,0 180,0 90,140"/>
+    <polygon fill="#1a1a4a" points="180,0 360,0 270,140"/>
+    <polygon fill="#fff" points="360,0 540,0 450,140"/>
+    <polygon fill="#1a1a4a" points="540,0 720,0 630,140"/>
+    <polygon fill="#fff" points="720,0 900,0 810,140"/>
+    <polygon fill="#1a1a4a" points="900,0 1080,0 990,140"/>
+    <polygon fill="#fff" points="1080,0 1260,0 1170,140"/>
+    <polygon fill="#1a1a4a" points="1260,0 1440,0 1350,140"/>
+    <polygon fill="#1a1a4a" points="90,140 270,140 180,280"/>
+    <polygon fill="#fff" points="270,140 450,140 360,280"/>
+    <polygon fill="#1a1a4a" points="450,140 630,140 540,280"/>
+    <polygon fill="#fff" points="630,140 810,140 720,280"/>
+    <polygon fill="#1a1a4a" points="810,140 990,140 900,280"/>
+    <polygon fill="#fff" points="990,140 1170,140 1080,280"/>
+    <polygon fill="#1a1a4a" points="1170,140 1350,140 1260,280"/>
+    <polygon fill="#fff" points="0,140 90,140 0,280"/>
+    <polygon fill="#1a1a4a" points="1350,140 1440,140 1440,280"/>
+  </g>
+</svg>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Rubik", sans-serif;
+      --color-very-dark-gray: hsl(0, 0%, 17%);
+      --color-dark-gray: hsl(0, 0%, 59%);
+      --radius-card: 0.9375rem;
+    }
+  </style>
+  <style>
+    .leaflet-container img {
+      max-width: none;
+    }
+
+    .leaflet-container {
+      font-family: inherit;
+    }
+
+    .leaflet-top,
+    .leaflet-bottom {
+      z-index: 400;
+    }
+
+    #map {
+      width: 100%;
+      min-height: 32rem;
+    }
+  </style>
+
+  <title>IP Address Tracker</title>
+</head>
+<body class="flex min-h-full flex-col overflow-x-hidden font-sans text-lg font-normal text-very-dark-gray">
+  <header class="relative z-[400] min-h-[18.75rem] bg-[hsl(243,38%,43%)] bg-[url('./images/pattern-bg.svg')] bg-cover bg-center bg-no-repeat px-6 pb-[8.5rem] pt-[1.625rem] text-center md:min-h-[17.5rem] md:pb-[5.25rem] md:pt-[2.0625rem]">
+    <h1 class="mb-6 text-[1.625rem] font-medium tracking-wide text-white md:mb-[1.875rem] md:text-[2rem]">
+      IP Address Tracker
+    </h1>
+
+    <form class="mx-auto flex h-[3.625rem] max-w-[34.6875rem]" id="search-form">
+      <label class="sr-only" for="search-input">Search for any IP address or domain</label>
+      <input
+        class="min-w-0 flex-1 rounded-l-card bg-white px-6 text-lg text-very-dark-gray outline-none placeholder:text-dark-gray focus-visible:shadow-[inset_0_0_0_2px_hsl(0,0%,17%)]"
+        id="search-input"
+        type="text"
+        name="query"
+        placeholder="Search for any IP address or domain"
+        spellcheck="false"
+        autocomplete="off"
+      >
+      <button
+        class="grid size-[3.625rem] shrink-0 cursor-pointer place-items-center rounded-r-card bg-black transition-colors hover:bg-very-dark-gray focus-visible:bg-very-dark-gray focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-80"
+        type="submit"
+        aria-label="Search"
+      >
+        <img src="./images/icon-arrow.svg" alt="">
+      </button>
+    </form>
+
+    <section
+      id="results"
+      class="absolute inset-x-6 bottom-0 z-[500] mx-auto grid w-auto max-w-[69.375rem] translate-y-1/2 gap-6 rounded-card bg-white px-6 py-[1.625rem] text-center shadow-[0_50px_50px_-25px_hsla(0,0%,17%,0.1)] lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-9 lg:text-left"
+      aria-live="polite"
+    >
+      <div class="min-w-0 lg:border-r lg:border-dark-gray/25 lg:px-8 xl:px-[2.125rem]">
+        <h2 class="mb-[0.4375rem] text-[0.625rem] font-bold uppercase tracking-[0.145em] text-dark-gray lg:mb-[0.8125rem] lg:text-[0.8125rem]">
+          IP Address
+        </h2>
+        <p class="text-xl font-medium leading-snug break-words text-very-dark-gray lg:text-[1.625rem]" id="ip-address">-</p>
+      </div>
+      <div class="min-w-0 lg:border-r lg:border-dark-gray/25 lg:px-8 xl:px-[2.125rem]">
+        <h2 class="mb-[0.4375rem] text-[0.625rem] font-bold uppercase tracking-[0.145em] text-dark-gray lg:mb-[0.8125rem] lg:text-[0.8125rem]">
+          Location
+        </h2>
+        <p class="text-xl font-medium leading-snug break-words text-very-dark-gray lg:text-[1.625rem]" id="location">-</p>
+      </div>
+      <div class="min-w-0 lg:border-r lg:border-dark-gray/25 lg:px-8 xl:px-[2.125rem]">
+        <h2 class="mb-[0.4375rem] text-[0.625rem] font-bold uppercase tracking-[0.145em] text-dark-gray lg:mb-[0.8125rem] lg:text-[0.8125rem]">
+          Timezone
+        </h2>
+        <p class="text-xl font-medium leading-snug break-words text-very-dark-gray lg:text-[1.625rem]" id="timezone">UTC</p>
+      </div>
+      <div class="min-w-0 lg:px-8 xl:px-[2.125rem]">
+        <h2 class="mb-[0.4375rem] text-[0.625rem] font-bold uppercase tracking-[0.145em] text-dark-gray lg:mb-[0.8125rem] lg:text-[0.8125rem]">
+          ISP
+        </h2>
+        <p class="text-xl font-medium leading-snug break-words text-very-dark-gray lg:text-[1.625rem]" id="isp">-</p>
+      </div>
+    </section>
+  </header>
+
+  <div id="map" class="z-[1] min-h-[30rem] flex-1" role="application" aria-label="IP location map"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
