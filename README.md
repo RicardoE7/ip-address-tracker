@@ -61,3 +61,5 @@ Or use any local static server, then visit the URL it prints.
 ## Notes
 
 The IPify key lives in client-side JavaScript, so anyone who can view the page source can use it. IPify’s free plan does not support domain restriction. Use a key you are comfortable exposing, keep an eye on the 1,000-request monthly quota, and rotate it if this repo is public.
+
+The Project is deployed on Vercel at https://ip-address-tracker-kappa-liart.vercel.app/
